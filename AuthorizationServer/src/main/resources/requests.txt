@@ -1,0 +1,22 @@
+curl http://localhost:8080/.well-known/openid-configuration
+
+http://localhost:8080/oauth2/authorize?response_type=code&client_id=client&scope=openid&redirect_uri=https://www.manning.com/authorized&code_challenge=ONWsut_juSYRqn9-0eMW83379GU2m79eAVWqV8JbYEk&code_challenge_method=S256
+
+curl -X POST "http://localhost:8080/oauth2/token" ^
+  -H "Authorization: Basic Y2xpZW50OjEyMzQ=" ^
+  -H "Content-Type: application/x-www-form-urlencoded" ^
+  -d "grant_type=authorization_code" ^
+  -d "client_id=client" ^
+  -d "redirect_uri=https://www.manning.com/authorized" ^
+  -d "code=cQyNk614b2Q1MkisGlJuG8QvklcZqwZXvya4-B-zialPAKl2VyTji28ZvQmU-rqIXa8GDjkLx9SJ7TyQvN21TwHwrhURgAyXx4bPQP8MN6rlVoOk69O7S9z5Df2Ztuvc" ^
+  -d "code_verifier=nD1bnZS0SfvKS1ztg_Jhp4WyXy4omixGonKPZDo2ZAo"
+
+response:
+{
+    "access_token":"eyJraWQiOiJlYjRkNTkxYy02NWVkLTQ1MjctODhlMy0wMTU4NDBjYzFlMDUiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJlcmF5IiwiYXVkIjoiY2xpZW50IiwibmJmIjoxNzU0ODg4MzA2LCJzY29wZSI6WyJvcGVuaWQiXSwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwIiwiZXhwIjoxNzU0ODg4NjA2LCJpYXQiOjE3NTQ4ODgzMDYsImp0aSI6ImQ4ZGRkNjYxLWMzYmQtNGYzMS05YzkzLWQ0ZmNiZTFiMzY0MyJ9.QKbCQnAlCNDEWOlp5l8d5bK_Ax6DSPqEmNXwPubIXXK0fUacT8x6WnXae3Krz16--rCvqv4y6nNVYvUJAEfJS7OcqkzFYAhPq2eo4ObdoXZzykuAMEALLKaNiVY2uT2jaStOb8o7Fw9KzIPsqRlIRaavE87m8ErpKF6ULyd_7HSLO4uDzS6PsT26PQ7HGBl_O8hilITIw3W8SnWaWuH-U3gbYE2wt7_ml4nuFh_7hA3lBDWQUczaVG24MJ92gkzNARAkmO8KM6Up3vVaDTmE5v121I2pGOzzbvZs-EItwfldQAzFTMHJ-BJZjubEoU-wcNEhlyKLFFTVfUh5dhg7Mw",
+    "refresh_token":"1zNBWgjiPTe0DX-8x6T6FIG4XvrvyrC74dM9_ADS5Z37zcu_Vz1sl0K7bBS46E6HHKaqpwsbn0W8K4WRYJdxEEpU77TWLSGH6wggcmwO8Utiox0cKm5MgKlCqFf4lm65",
+    "scope":"openid",
+    "id_token":"eyJraWQiOiJlYjRkNTkxYy02NWVkLTQ1MjctODhlMy0wMTU4NDBjYzFlMDUiLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJlcmF5IiwiYXVkIjoiY2xpZW50IiwiYXpwIjoiY2xpZW50IiwiYXV0aF90aW1lIjoxNzU0ODg4Mjg0LCJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwODAiLCJleHAiOjE3NTQ4OTAxMDYsImlhdCI6MTc1NDg4ODMwNiwianRpIjoiZGNlZDY3MTUtOGM2ZS00ZGQwLWIyYjEtZjcxNWVkZjdmODg0Iiwic2lkIjoiMktoa3lzbFR1M3E5eU1lMEUtTUpvQkxSYjZTdGdPc0tDOUgtNDZvbUJ0NCJ9.mJrMpMSTIydei00wHaz7BPg9CaXOG7ifqa3mAqzNKlttgUjVfB0ACxai3PmC-ZMvU1B-vblzBd-rGXyM-KfEK9Zb32qFuxvpn6jyPKcenHUmdaAj4FvaRgoC3qQrPOFyEIdgGMgNpKEkDDjP-R03WFa6u6GSTJSvHIRcf6D8RcbISeXYSMrCxVoMbSvHqWC_G62_GlH3u6OeobswcWIWgVXTS2EFg8PDU4iUIEP0ZSOsQvKfjK7WAxL4_zELDlvXaZ4szq5Mchm9oIjnbXqsexop_K09-BjOkjqp4Ua3B4fs0sPBLvDGo3aq1D56-y98YW8OmHe9F_k-9CJjoL5qsw",
+    "token_type":"Bearer",
+    "expires_in":300
+}
